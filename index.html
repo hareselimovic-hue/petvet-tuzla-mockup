@@ -18,7 +18,6 @@
     --radius:22px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   body{font-family:'Nunito',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
   h1,h2,h3,.logo{font-family:'Fredoka',sans-serif}
   a{color:inherit;text-decoration:none}
@@ -27,7 +26,7 @@
 
   /* NAV */
   nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-      padding:16px 6vw;background:rgba(255,250,243,.85);backdrop-filter:blur(10px);border-bottom:1px solid #0001}
+      padding:16px 6vw;background:var(--cream);border-bottom:1px solid #0001}
   .logo{display:flex;align-items:center;gap:10px;font-size:1.6rem;font-weight:700;color:var(--teal-dark)}
   .logo svg{width:40px;height:40px}
   .logo span b{color:var(--coral)}
@@ -57,19 +56,21 @@
   .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
 
   .hero-art{position:relative;aspect-ratio:1;max-width:520px;justify-self:center;width:100%}
-  .blob{position:absolute;inset:0;background:var(--teal);border-radius:58% 42% 49% 51% / 45% 55% 45% 55%;animation:morph 9s ease-in-out infinite}
-  .photo-slot{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;
-              border:8px solid #fff;box-shadow:0 20px 50px #0a5f6155}
-  .photo-slot svg{width:80%}
-  .chip{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px #0002;
-        display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+  .blob{position:absolute;inset:0;background:var(--teal);border-radius:58% 42% 49% 51% / 45% 55% 45% 55%;
+        animation:spin 20s linear infinite;will-change:transform}
+  .photo-slot{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:#fff;
+              border:8px solid #fff;box-shadow:0 12px 30px #0a5f6140}
+  .photo-slot img{width:100%;height:100%;object-fit:cover;object-position:60% center;display:block}
+  .chip{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 6px 16px #0002;
+        display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite;will-change:transform}
   .chip i{font-style:normal;font-size:1.5rem}
   .chip.c1{top:6%;left:-6%}
   .chip.c2{bottom:10%;right:-8%;animation-delay:-2.5s}
-  .paw{position:absolute;opacity:.12;font-size:3rem;animation:drift 14s linear infinite}
+  .hero.paused *{animation-play-state:paused!important}
 
   /* SECTIONS */
   section{padding:100px 6vw}
+  section,.about{scroll-margin-top:80px}
   .sec-title{text-align:center;margin-bottom:56px}
   .sec-title h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--teal-dark)}
   .sec-title h2 .ch{display:inline-block;opacity:0;transform:translateY(30px)}
@@ -82,10 +83,10 @@
   .services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
   @media (max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){.services{grid-template-columns:1fr}}
-  .card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 10px 30px #0f8b8d14;transition:transform .3s, box-shadow .3s;
+  .card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 8px 20px #0f8b8d14;transition:transform .3s;
         border-top:6px solid var(--teal)}
   .card:nth-child(even){border-top-color:var(--coral)}
-  .card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 40px #0f8b8d29}
+  .card:hover{transform:translateY(-8px) rotate(-1deg)}
   .card .ico{font-size:2.4rem;margin-bottom:14px;display:inline-block;transition:transform .4s}
   .card:hover .ico{transform:scale(1.25) rotate(-10deg)}
   .card h3{font-size:1.35rem;margin-bottom:8px}
@@ -119,7 +120,12 @@
   td{padding:6px 0;border-bottom:1px dashed #0002}
   td:last-child{text-align:right;font-weight:700}
   .map{border-radius:var(--radius);overflow:hidden;min-height:420px;box-shadow:0 10px 30px #0f8b8d14}
-  .map iframe{width:100%;height:100%;border:0;min-height:420px}
+  .map{position:relative;background:var(--mint)}
+  .map iframe{width:100%;height:100%;border:0;min-height:420px;display:block;pointer-events:none}
+  .map.active iframe{pointer-events:auto}
+  .map-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;
+            padding:8px 16px;border-radius:999px;font-size:.85rem;border:0;cursor:pointer;font-family:inherit}
+  .map.active .map-hint{display:none}
 
   footer{background:var(--ink);color:#cde;padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
   footer .logo{color:#fff}
@@ -128,12 +134,8 @@
   @keyframes wiggle{0%,100%{transform:none}25%{transform:translateY(-12px) rotate(-8deg)}75%{transform:translateY(-4px) rotate(6deg)}}
   @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
   @keyframes blink{50%{opacity:0}}
-  @keyframes morph{0%,100%{border-radius:58% 42% 49% 51% / 45% 55% 45% 55%;transform:rotate(0)}
-                   50%{border-radius:42% 58% 60% 40% / 55% 40% 60% 45%;transform:rotate(8deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-  @keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
-  @keyframes tail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(18deg)}}
-  .tail{transform-origin:20px 10px;animation:tail .6s ease-in-out infinite}
 
   @media (max-width:900px){
     .hero,.about,.contact{grid-template-columns:1fr}
@@ -168,10 +170,6 @@
 </nav>
 
 <header class="hero">
-  <span class="paw" style="left:8%;animation-delay:-2s">🐾</span>
-  <span class="paw" style="left:46%;animation-delay:-7s">🐾</span>
-  <span class="paw" style="left:88%;animation-delay:-11s">🐾</span>
-
   <div>
     <span class="eyebrow">🐾 Veterinarska stanica · Tuzla</span>
     <h1 id="heroTitle">
@@ -188,7 +186,7 @@
   <div class="hero-art">
     <div class="blob"></div>
     <div class="photo-slot">
-      <img src="slike/hero.jpg" alt="Veterinar pregleda psa" style="width:100%;height:100%;object-fit:cover;object-position:60% center">
+      <img src="slike/hero.jpg" alt="Veterinar pregleda psa" width="1200" height="800" fetchpriority="high" decoding="async">
     </div>
     <div class="chip c1"><i>💉</i> Vakcinacija</div>
     <div class="chip c2"><i>❤️</i> Sa ljubavlju</div>
@@ -251,9 +249,10 @@
           <tr><td>Nedjelja</td><td>Zatvoreno</td></tr>
         </table></div></div>
     </div>
-    <div class="map reveal">
-      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=Stupine%20B14%2C%20Tuzla&z=16&output=embed" title="Mapa — Pet Vet Tuzla"></iframe>
+    <div class="map reveal" id="map">
+      <iframe referrerpolicy="no-referrer-when-downgrade" title="Mapa — Pet Vet Tuzla"
+        data-src="https://maps.google.com/maps?q=Stupine%20B14%2C%20Tuzla&z=16&output=embed"></iframe>
+      <button class="map-hint" type="button">🖱️ Klikni za pomjeranje mape</button>
     </div>
   </div>
 </section>
@@ -295,6 +294,7 @@
   const el = document.getElementById('rotWord');
   let wi = 0, ci = 0, del = false;
   (function type(){
+    if (document.querySelector('.hero').classList.contains('paused')) return setTimeout(type, 500);
     const w = words[wi];
     el.textContent = [...w].slice(0, ci).join('');
     if (!del && ci === [...w].length) { del = true; return setTimeout(type, 1600); }
@@ -323,6 +323,30 @@
     if (el.classList.contains('card')) el.style.transitionDelay = (i % 6) * 0.08 + 's';
     io.observe(el);
   });
+
+  // Lazy images in gallery
+  document.querySelectorAll('.gallery img').forEach(img => { img.loading = 'lazy'; img.decoding = 'async'; });
+
+  // Pause hero animations when hero is off screen
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => hero.classList.toggle('paused', !e.isIntersecting)).observe(hero);
+
+  // Map: load only when close, don't capture mouse wheel until clicked
+  const map = document.getElementById('map'), frame = map.querySelector('iframe');
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) { frame.src = frame.dataset.src; obs.disconnect(); }
+  }, {rootMargin: '400px'}).observe(map);
+  map.addEventListener('click', () => map.classList.add('active'));
+  map.addEventListener('mouseleave', () => map.classList.remove('active'));
+
+  // Smooth scroll only for menu links
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
+    const id = a.getAttribute('href');
+    const t = id.length > 1 ? document.querySelector(id) : document.body;
+    if (!t) return;
+    ev.preventDefault();
+    t.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
 </script>
 </body>
 </html>
